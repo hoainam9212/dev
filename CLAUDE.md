@@ -33,6 +33,14 @@ và **chỉ có trên máy gốc**. Phiên trên cloud: sửa code, chạy test,
 build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng `versionCode`/`versionName` trong
 `client/android/app/build.gradle`; chứng chỉ ký phải giữ nguyên qua mọi bản.
 
+- **Kho APK** (trang quản lý các bản đã build): https://claude.ai/artifact/QbGNBYPKePjA8T8c3wXiye — artifact
+  riêng tư của người dùng, dữ liệu ở collection `releases`, mỗi bản một document id = versionCode, trường
+  `version, code, date (YYYY-MM-DD), status (cho-build | dang-thu | phat-hanh | thu-hoi), notes (tiếng Việt), link`.
+  Trang không chứa file APK, chỉ lưu link Google Drive. Sau mỗi lần phát hành: tải APK lên Drive, cập nhật bản đó
+  trên Kho APK (link + `phat-hanh`), và thêm bản kế tiếp ở `cho-build` khi đã gộp thay đổi chưa phát hành.
+- Kiểm bản đã build chưa: đọc version trong AndroidManifest của `release/NihongoSensei-<version>.apk` và so giờ
+  build với giờ commit — tên file hay `build.gradle` không chứng minh APK có thay đổi mới nhất.
+
 ## Cách làm việc (người dùng đã chốt)
 
 - Một nhánh cho mỗi thay đổi; TDD: test đỏ → code → xanh → kiểm trình duyệt → commit → gộp khi test + typecheck xanh.
