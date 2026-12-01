@@ -16,7 +16,7 @@ Một dòng mỗi task. Cập nhật trong chính commit hoàn thành task: `[x]
 - [x] 12 release — 2026-10-28, APK 1.0.0 ký khoá release (SHA-256 b891ff68…, đã vào Firebase), release/DiChoChung-1.0.0.apk; icon mẫu 20 Gemini (mèo là anh đẩy xe chở dê là em), adaptive + monochrome; 143 test xanh
 - [ ] 13 smoke-real-phones — làm cùng user; đang test APK 1.0.0 trên máy thật, feedback xử lý trên feat/v1, xem mục dưới
 
-## Bàn giao cho phiên sau (cập nhật 2026-11-07)
+## Bàn giao cho phiên sau (cập nhật 2026-12-01)
 
 **Đang ở đâu:** chủ dự án đang test APK 1.0.0 và dặn **chưa build vội**: gom thay đổi rồi build một lần. Mọi thứ dưới đây đã có trên `feat/v1` (160 test xanh ở máy gốc) nhưng **chưa vào APK nào, chưa thử trên máy thật**:
 
@@ -30,10 +30,12 @@ Một dòng mỗi task. Cập nhật trong chính commit hoàn thành task: `[x]
 
 **2026-11-08 đã build 1.0.1** (versionCode 2) ở máy gốc: 160 test xanh, chữ ký khớp, `release/DiChoChung-1.0.1.apk`. Function `onHomeEvent` đã deploy lên **Node 22** (Node 20 bị Google ngừng 2026-10-30), send-test-event đạt. Từ giờ APK 1.0.0 không hiện thông báo người nhà, nên cả hai máy phải cài 1.0.1.
 
-**Còn lại của bản 1.0.1:**
+**2026-12-01 đã build 1.0.2** (versionCode 3) ở máy gốc @ b636b76: 162 test xanh, aapt `com.namle.dichochung` 1.0.2 "Đi Chợ Chung", apksigner SHA-256 b891ff68…1e99 khớp, `release/DiChoChung-1.0.2.apk`. Thay đổi chính: b636b76 — khi DWELL lấy một điểm GPS mới, chỉ báo "Đang ở siêu thị" khi cách tâm ≤ 45 m và sai số ≤ 50 m (sửa lỗi ở nhà gần siêu thị cũng bị báo). Không đổi `functions/` nên không deploy lại.
 
-1. Chủ dự án cài đè 1.0.1 trên cả hai máy, **không gỡ app** (gỡ = mất uid ẩn danh, phải mời lại vào nhà).
-2. Lúc cài xong, hỏi chủ dự án có xoá 3 món tự thêm nay đã trùng kho không: `u_9b1579ae` (Hẹ), `u_6aa800b8` (Que xiên), `u_7a9eb335` (Chân gà) trong `homes/{id}/items`. Đừng xoá sớm: APK 1.0.0 chưa có các món này trong kho. Chưa có câu trả lời, phải được chủ dự án đồng ý từng lần.
+**Còn lại của bản 1.0.2:**
+
+1. Chủ dự án cài đè 1.0.2 trên cả hai máy, **không gỡ app** (gỡ = mất uid ẩn danh, phải mời lại vào nhà). Thử: ở nhà gần siêu thị thì **không** báo; đứng trong siêu thị ~3 phút thì **phải** báo.
+2. (còn từ 1.0.1) Lúc cài xong, hỏi chủ dự án có xoá 3 món tự thêm nay đã trùng kho không: `u_9b1579ae` (Hẹ), `u_6aa800b8` (Que xiên), `u_7a9eb335` (Chân gà) trong `homes/{id}/items`. Đừng xoá sớm: APK 1.0.0 chưa có các món này trong kho. Chưa có câu trả lời, phải được chủ dự án đồng ý từng lần.
 
 **Chờ chủ dự án quyết:** thêm trái cây (dâu, nho, lê, đào, kiwi, dưa hấu; cần vẽ icon); tên app (đề xuất "Anh Ơi Mua Giùm" / "Chợ Nhà", hiện giữ "Đi Chợ Chung").
 
