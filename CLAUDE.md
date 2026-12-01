@@ -44,6 +44,12 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
   Quy trình ghi trong CLAUDE.md của repo đó. Phiên cloud bị chặn tạo GitHub Release (HTTP 403), nên không dùng Releases.
 - Kiểm bản đã build chưa: đọc version trong AndroidManifest của `release/NihongoSensei-<version>.apk` và so giờ
   build với giờ commit — tên file hay `build.gradle` không chứng minh APK có thay đổi mới nhất.
+  Phiên cloud kiểm APK người dùng tải lên: `pip install androguard` rồi đọc manifest; `keytool -printcert -jarfile`
+  phải ra CN=Nihongo Sensei (SHA-256 D4:39:EB:93…41:B5) thì mới cài đè được.
+- Bản trên điện thoại: từ bản sau 1.6.9, cuối trang Tôi › Cài đặt hiện `Phiên bản X (code) · build <giờ>` (lấy từ
+  `build.gradle` lúc build). Bản cũ hơn: Cài đặt Android › Ứng dụng › Nihongo Sensei. Ngày 01/12 điện thoại vẫn 1.6.8.
+- Người dùng (01/12) muốn tập trung học, không chỉnh app cho hoàn hảo: không gợi ý build bản mới chỉ vì thay đổi nhỏ;
+  thay đổi nhỏ chờ đi kèm bản sau. Lỗi gặp khi học thì gom lại sửa một lượt.
 
 ## Cách làm việc (người dùng đã chốt)
 
