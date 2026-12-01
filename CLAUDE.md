@@ -36,8 +36,12 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
 - **Kho APK** (trang quản lý các bản đã build): https://claude.ai/artifact/QbGNBYPKePjA8T8c3wXiye — artifact
   riêng tư của người dùng, dữ liệu ở collection `releases`, mỗi bản một document id = versionCode, trường
   `version, code, date (YYYY-MM-DD), status (cho-build | dang-thu | phat-hanh | thu-hoi), notes (tiếng Việt), link`.
-  Trang không chứa file APK, chỉ lưu link Google Drive. Sau mỗi lần phát hành: tải APK lên Drive, cập nhật bản đó
+  Trang không chứa file APK, chỉ lưu link. Sau mỗi lần phát hành: đưa APK lên Mochi Apps, cập nhật bản đó
   trên Kho APK (link + `phat-hanh`), và thêm bản kế tiếp ở `cho-build` khi đã gộp thay đổi chưa phát hành.
+- **Trang tải công khai — Mochi Apps** https://themochilover.pages.dev/apps/nihongo-sensei.html: repo `hoainam9212/tasks`,
+  nhánh `claude/gifted-fermi-ys7t2x` (Cloudflare Pages tự deploy khi push). APK nằm ngay trong site:
+  `mochi-apps/apk/NihongoSensei-<version>.apk` → link `https://themochilover.pages.dev/apps/apk/NihongoSensei-<version>.apk`.
+  Quy trình ghi trong CLAUDE.md của repo đó. Phiên cloud bị chặn tạo GitHub Release (HTTP 403), nên không dùng Releases.
 - Kiểm bản đã build chưa: đọc version trong AndroidManifest của `release/NihongoSensei-<version>.apk` và so giờ
   build với giờ commit — tên file hay `build.gradle` không chứng minh APK có thay đổi mới nhất.
 
