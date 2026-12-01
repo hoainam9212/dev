@@ -59,4 +59,21 @@ class ArrivalPolicyTest {
         assertFalse(ArrivalPolicy.hasNeed(listOf(EntryState.PICKED, EntryState.PICKED)))
         assertFalse(ArrivalPolicy.hasNeed(emptyList()))
     }
+
+    @Test
+    fun confirm_onlyWhenFreshFixIsReallyAtTheStore() {
+        // Đứng trong siêu thị, GPS trong nhà sai số vừa phải.
+        assertTrue(ArrivalPolicy.confirmsPresence(distanceM = 20, accuracyM = 30f))
+        assertTrue(ArrivalPolicy.confirmsPresence(distanceM = ArrivalPolicy.CONFIRM_M, accuracyM = ArrivalPolicy.MAX_ACCURACY_M))
+        // Ở nhà / quán bên cạnh cách 80 m: geofence đã kích vì vùng sai số chạm vòng, nhưng điểm mới thì xa.
+        assertFalse(ArrivalPolicy.confirmsPresence(distanceM = 80, accuracyM = 15f))
+        assertFalse(ArrivalPolicy.confirmsPresence(distanceM = ArrivalPolicy.CONFIRM_M + 1, accuracyM = 10f))
+        // Điểm quá mờ (chỉ có sóng điện thoại) thì không đủ chắc để báo.
+        assertFalse(ArrivalPolicy.confirmsPresence(distanceM = 10, accuracyM = ArrivalPolicy.MAX_ACCURACY_M + 1))
+    }
+
+    @Test
+    fun confirm_isTighterThanTheGeofenceCircle() {
+        assertTrue(ArrivalPolicy.CONFIRM_M < Store.DEFAULT_RADIUS_M)
+    }
 }

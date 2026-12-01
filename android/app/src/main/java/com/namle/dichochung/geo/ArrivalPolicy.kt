@@ -12,6 +12,17 @@ object ArrivalPolicy {
     /** Báo khi đã ở trong vòng 3 phút (geofence DWELL): đi ngang siêu thị không bị báo. */
     const val LOITER_MS = 3 * 60 * 1000
 
+    /**
+     * Geofence chỉ nói "có thể đang gần": Play services kích khi vùng sai số của vị trí chạm vòng, nên vòng 60 m thực
+     * tế rộng cả trăm mét (ở nhà gần siêu thị cũng bị báo). Trước khi báo, lấy một điểm GPS mới: phải cách tâm
+     * siêu thị ≤ [CONFIRM_M] và sai số ≤ [MAX_ACCURACY_M].
+     */
+    const val CONFIRM_M = 45
+    const val MAX_ACCURACY_M = 50f
+
+    fun confirmsPresence(distanceM: Int, accuracyM: Float): Boolean =
+        distanceM <= CONFIRM_M && accuracyM <= MAX_ACCURACY_M
+
     /** Còn món chưa nhặt (hết hàng vẫn tính) → theo dõi siêu thị; hết món thì gỡ geofence, máy không bị đánh thức. */
     fun hasNeed(states: List<EntryState>): Boolean = states.any { it != EntryState.PICKED }
 

@@ -1,14 +1,22 @@
 package com.namle.dichochung.geo
 
+import android.annotation.SuppressLint
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.location.Location
+import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingEvent
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
 import com.google.firebase.firestore.Source
 import com.namle.dichochung.data.EntryState
 import com.namle.dichochung.data.FirebaseModule
 import com.namle.dichochung.notify.ArrivalNotifier
+import com.namle.dichochung.stores.Geo
+import com.namle.dichochung.stores.Store
+import kotlinx.coroutines.async
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -18,7 +26,8 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Vào vòng siêu thị: đặt [CurrentStore]. Ở trong vòng [ArrivalPolicy.LOITER_MS] (DWELL): đếm món chưa mua và báo
- * nếu [ArrivalPolicy.shouldNotify]. Ra vòng: xoá [CurrentStore].
+ * nếu [ArrivalPolicy.shouldNotify] và một điểm GPS mới xác nhận đang ở đúng siêu thị ([ArrivalPolicy.confirmsPresence]).
+ * Ra vòng: xoá [CurrentStore].
  */
 class GeofenceReceiver : BroadcastReceiver() {
 
@@ -47,11 +56,16 @@ class GeofenceReceiver : BroadcastReceiver() {
                 val pending = goAsync()
                 scope.launch {
                     try {
+                        val fix = async { freshLocation(app) }
                         val need = needCount(app)
                         val now = System.currentTimeMillis()
-                        if (need != null && ArrivalPolicy.shouldNotify(store.id, now, geo.lastNotified, need)) {
-                            ArrivalNotifier.show(app, store, need)
-                            geo.lastNotified = geo.lastNotified + (store.id to now)
+                        val here = fix.await()?.let { confirmedStore(triggered, it) }
+                        if (here != null && need != null &&
+                            ArrivalPolicy.shouldNotify(here.id, now, geo.lastNotified, need)
+                        ) {
+                            CurrentStore.enter(app, here.id, here.name)
+                            ArrivalNotifier.show(app, here, need)
+                            geo.lastNotified = geo.lastNotified + (here.id to now)
                         }
                         // Danh sách đã hết món mà máy chưa biết (lỡ tin "đi chợ xong") → gỡ theo dõi luôn.
                         if (need == 0) GeofenceManager(app).arm(false)
@@ -60,6 +74,27 @@ class GeofenceReceiver : BroadcastReceiver() {
                     }
                 }
             }
+        }
+    }
+
+    /** Siêu thị gần điểm GPS mới nhất, nếu điểm đó thật sự nằm trong siêu thị; không thì null (không báo). */
+    private fun confirmedStore(triggered: List<Store>, fix: Location): Store? {
+        val nearest = ArrivalPolicy.nearest(triggered, fix.latitude, fix.longitude)
+        val d = Geo.distanceM(fix.latitude, fix.longitude, nearest.lat, nearest.lng)
+        return nearest.takeIf { ArrivalPolicy.confirmsPresence(d, if (fix.hasAccuracy()) fix.accuracy else Float.MAX_VALUE) }
+    }
+
+    /** Một điểm vị trí chính xác cao (≤ 30 s tuổi); không lấy được trong [FIX_TIMEOUT_MS] → null. */
+    @SuppressLint("MissingPermission") // Geofence chỉ được đăng ký khi đã có vị trí chính xác + "Luôn cho phép".
+    private suspend fun freshLocation(context: Context): Location? {
+        val request = CurrentLocationRequest.Builder()
+            .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
+            .setMaxUpdateAgeMillis(FIX_MAX_AGE_MS)
+            .setDurationMillis(FIX_TIMEOUT_MS)
+            .build()
+        val client = LocationServices.getFusedLocationProviderClient(context)
+        return withTimeoutOrNull(FIX_TIMEOUT_MS) {
+            runCatching { client.getCurrentLocation(request, null).await() }.getOrNull()
         }
     }
 
@@ -81,5 +116,9 @@ class GeofenceReceiver : BroadcastReceiver() {
 
         /** goAsync cho khoảng 10 s; chừa thời gian để hiện thông báo. */
         const val SERVER_TIMEOUT_MS = 7_000L
+
+        /** Lấy điểm GPS song song với hỏi server, cùng nằm trong ~10 s của goAsync. */
+        const val FIX_TIMEOUT_MS = 7_000L
+        const val FIX_MAX_AGE_MS = 30_000L
     }
 }
