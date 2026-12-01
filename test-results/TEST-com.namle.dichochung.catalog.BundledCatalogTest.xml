@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.namle.dichochung.catalog.BundledCatalogTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:38:16" hostname="runnervm3lb7s" time="3.875">
+  <properties/>
+  <testcase name="bundledCatalog_everyItemHasA3dIconThatExists" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="3.602"/>
+  <testcase name="bundledCatalog_fruitsHaveTheirOwnGroup" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.036"/>
+  <testcase name="bundledCatalog_searchFindsOffalAndLuonGa" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.101"/>
+  <testcase name="bundledCatalog_everyItemHasItsOwnEmoji_andSpicesAreCovered" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.029"/>
+  <testcase name="bundledCatalog_searchFindsGarlicChivesAndSkewers_notCoffee" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.035"/>
+  <testcase name="bundledCatalog_parsesAllItems" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.025"/>
+  <testcase name="bundledCatalog_noStrayIcons" classname="com.namle.dichochung.catalog.BundledCatalogTest" time="0.045"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

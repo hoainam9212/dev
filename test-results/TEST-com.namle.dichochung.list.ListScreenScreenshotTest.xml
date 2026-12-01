@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.namle.dichochung.list.ListScreenScreenshotTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:38:26" hostname="runnervm3lb7s" time="0.896">
+  <properties/>
+  <testcase name="entryEdit_snapshot_andSave" classname="com.namle.dichochung.list.ListScreenScreenshotTest" time="0.221"/>
+  <testcase name="listScreen_callbacks" classname="com.namle.dichochung.list.ListScreenScreenshotTest" time="0.178"/>
+  <testcase name="listScreen_noPicked_hidesFinish" classname="com.namle.dichochung.list.ListScreenScreenshotTest" time="0.089"/>
+  <testcase name="listScreen_empty_snapshot" classname="com.namle.dichochung.list.ListScreenScreenshotTest" time="0.151"/>
+  <testcase name="listScreen_snapshot" classname="com.namle.dichochung.list.ListScreenScreenshotTest" time="0.256"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.namle.dichochung.ui.MainScaffoldScreenshotTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:38:30" hostname="runnervm3lb7s" time="0.391">
+  <properties/>
+  <testcase name="mainScaffold_tabClick_callsOnSelect" classname="com.namle.dichochung.ui.MainScaffoldScreenshotTest" time="0.062"/>
+  <testcase name="mainScaffold_listBadge_snapshot" classname="com.namle.dichochung.ui.MainScaffoldScreenshotTest" time="0.16"/>
+  <testcase name="mainScaffold_pickSelected_snapshot" classname="com.namle.dichochung.ui.MainScaffoldScreenshotTest" time="0.169"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

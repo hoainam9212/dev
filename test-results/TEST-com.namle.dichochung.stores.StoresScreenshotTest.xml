@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.namle.dichochung.stores.StoresScreenshotTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:38:29" hostname="runnervm3lb7s" time="0.875">
+  <properties/>
+  <testcase name="saveStoreSheet_snapshot" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.129"/>
+  <testcase name="saveStoreSheet_pickAnother" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.092"/>
+  <testcase name="storesCard_renameAndDelete_askFirst" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.186"/>
+  <testcase name="saveStoreSheet_noCandidates_asksForTheName" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.102"/>
+  <testcase name="saveStoreSheet_customName" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.09"/>
+  <testcase name="storesCard_snapshot" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.162"/>
+  <testcase name="saveStoreSheet_firstCandidatePreselected_savesIt" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.062"/>
+  <testcase name="storesCard_empty_offersAdd_noLocationHidesDistance" classname="com.namle.dichochung.stores.StoresScreenshotTest" time="0.051"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

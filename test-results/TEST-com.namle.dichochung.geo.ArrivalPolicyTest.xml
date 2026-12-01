@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.namle.dichochung.geo.ArrivalPolicyTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-01T06:38:22" hostname="runnervm3lb7s" time="0.004">
+  <properties/>
+  <testcase name="policy_waitsThreeMinutesInside_soPassingByIsSilent" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="message_textForNotification" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.001"/>
+  <testcase name="policy_otherStoreNotAffectedByCooldown" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="policy_silent_withinTwoHours" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="watch_onlyWhileSomethingLeftToBuy" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="policy_notifies_whenNeedAndNoCooldown" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="confirm_onlyWhenFreshFixIsReallyAtTheStore" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="confirm_isTighterThanTheGeofenceCircle" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <testcase name="nearest_picksClosest" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.002"/>
+  <testcase name="policy_silent_whenListEmpty" classname="com.namle.dichochung.geo.ArrivalPolicyTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
