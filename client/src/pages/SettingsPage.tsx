@@ -26,6 +26,13 @@ const SOURCES = [
   { name: 'Tatoeba (vie)', url: 'https://tatoeba.org/vie', license: 'CC BY 2.0 FR' },
 ];
 
+/** Build time as dd/mm/yyyy hh:mm in the phone's time zone. */
+function formatBuilt(iso: string) {
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
 export function SettingsPage() {
   const t = useT();
   const { theme, setTheme } = useTheme();
@@ -190,6 +197,10 @@ export function SettingsPage() {
         <p className="text-xs text-muted">{t.settings.authored}</p>
         <p className="text-xs text-muted">{t.settings.viTranslations}</p>
       </section>
+
+      <p className="pb-2 text-center text-xs text-muted">
+        {t.settings.version(__APP_VERSION__, __APP_VERSION_CODE__, formatBuilt(__BUILD_TIME__))}
+      </p>
     </div>
   );
 }

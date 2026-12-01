@@ -223,6 +223,7 @@ export const en: Dict = {
       `Imported ${cards === 1 ? '1 progress card' : `${cards} progress cards`} and ${writings === 1 ? '1 sentence' : `${writings} sentences`}.`,
     invalidFile: 'Invalid file.',
     resetDone: 'All progress deleted.',
+    version: (name, code, built) => `Version ${name} (${code}) · built ${built}`,
   },
   kana: {
     noData: 'No kana data',

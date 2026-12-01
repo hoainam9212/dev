@@ -221,6 +221,7 @@ export const vi = {
     imported: (cards: number, writings: number) => `Đã nhập ${cards} thẻ tiến độ và ${writings} câu đã đặt.`,
     invalidFile: 'File không hợp lệ.',
     resetDone: 'Đã xóa toàn bộ tiến độ.',
+    version: (name: string, code: string, built: string) => `Phiên bản ${name} (${code}) · build ${built}`,
   },
   kana: {
     noData: 'Không có dữ liệu kana',
