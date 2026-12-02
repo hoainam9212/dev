@@ -51,6 +51,19 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
 - Người dùng (01/12) muốn tập trung học, không chỉnh app cho hoàn hảo: không gợi ý build bản mới chỉ vì thay đổi nhỏ;
   thay đổi nhỏ chờ đi kèm bản sau. Lỗi gặp khi học thì gom lại sửa một lượt.
 
+## Ý tưởng: bản web như Tin Học Cùng Mochi (02/12, CHƯA làm — chờ người dùng bảo)
+
+App đã là PWA nên đưa lên Cloudflare Pages được (vd. `nihongo-sensei.pages.dev`). Đã nói với người dùng:
+- Server Fastify + SQLite (đăng nhập, đồng bộ) không chạy trên Pages → bản web chỉ học offline, tiến độ riêng trong
+  trình duyệt (khớp với điện thoại bằng xuất/nhập file sao lưu). Đồng bộ cần server ở nơi khác — để sau.
+- `client/public/content/` không có trong git: Cloudflare build từ git thì lệnh build phải gồm `data:fetch` (phụ thuộc
+  nguồn ngoài), hoặc build sẵn rồi `wrangler pages deploy` như Tin Học (chắc hơn). Giới hạn 25 MiB/file, 20.000 file.
+- Tính năng Android (âm thanh nền, lối tắt nhấn giữ, mở file sách BJT) phải kiểm lại trên trình duyệt.
+- Đề xuất: bản web offline-only, ẩn đăng nhập/đồng bộ khi không có server và hiện link tải APK; thêm nút
+  "Mở bản web" cạnh nút tải APK + QR trên Mochi Apps. Bước đầu khi làm: đo dung lượng/số file của content,
+  kiểm các tính năng trên trình duyệt, rồi đưa người dùng chọn cách deploy.
+- Nhắc người dùng: chỉ đáng làm nếu thật sự cần học trên máy tính (họ đang ưu tiên học, không chỉnh app).
+
 ## Cách làm việc (người dùng đã chốt)
 
 - Một nhánh cho mỗi thay đổi; TDD: test đỏ → code → xanh → kiểm trình duyệt → commit → gộp khi test + typecheck xanh.
