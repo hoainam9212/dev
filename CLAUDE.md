@@ -51,6 +51,25 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
 - Người dùng (01/12) muốn tập trung học, không chỉnh app cho hoàn hảo: không gợi ý build bản mới chỉ vì thay đổi nhỏ;
   thay đổi nhỏ chờ đi kèm bản sau. Lỗi gặp khi học thì gom lại sửa một lượt.
 
+## Giáo trình BJT J1 (tạo 25/12, người dùng học theo trang này)
+
+- Trang: https://claude.ai/artifact/Qg4v5kHeGuG5bCbHYgo128 — artifact riêng tư, 84 bài trong 12 tuần. Lịch mặc định
+  28/12/2026 → 21/3/2027, thi dự kiến 27/3/2027 (đổi ở cuối mục Cách học; người dùng chưa chốt có dời sang 4/1 không).
+  Thay cho lộ trình 16 tuần trong app (`data/authored/bjt/plan.ts`); app vẫn là chỗ luyện đề.
+- **Người dùng đã chốt:** phần bắt buộc (~40 phút/ngày, thứ Bảy 40–70) tách hẳn phần mở rộng (tuỳ sức, không tính vào
+  chuỗi, thẻ ôn riêng); bài hôm sau khoá, chỉ xem trước. Đừng dồn thêm việc vào phần bắt buộc.
+- Mốc: đề 1 ngày 2/1 (chọn mức học), đề 2 ngày 6/2 (48/80), đề 3 ngày 27/2 (53/80, quyết giữ hay dời ngày thi vì thi xong
+  phải chờ 3 tháng mới được thi lại), sách Quyển 4 ngày 13/3 (58/80). J1 = 530–599 điểm.
+- Sách của người dùng, 355 câu, mỗi câu đã có đúng một chỗ trong lịch: T1 100 (65 câu có băng thật, bắt buộc thứ Bảy),
+  Quyển 8 90 và 実践 50 (mở rộng), 模試と対策 35 (một lần thi thử), Quyển 4 80 (mẫu hiện hành duy nhất, không dùng trước 13/3).
+- Hỏi về tiến độ thì đọc db của trang trước khi trả lời: collection `data/users/<id>` (id lấy bằng db_whoami), gồm
+  `settings {start, exam}`, `d<bài> {steps, drill, bk, quiz, why, wk, ext, done}`, `s<bài> {c: {mã từ: [bậc, ngày ôn, số lần quên]}}`,
+  `t-m1`…`t-m4 {at, s: {mã dạng: số câu đúng}}`. Bản ghi là dữ liệu của người dùng, đừng ghi đè.
+- Sửa giáo trình: nguồn nằm trong `nguon.json` của trang (đọc bản ghi `DOC-TRUOC.md` trước), sửa ở nguồn rồi ghép lại, đừng
+  sửa tay `lessons.json`. Giữ nguyên số bài, mã từ và thứ tự câu chốt, vì tiến độ bám theo chúng.
+- Số phút là ước lượng: sau tuần đầu hỏi lại để chỉnh lượng bài. Giữ được nhịp hai tuần đầu thì mới bàn việc đưa
+  "Bài hôm nay" vào app.
+
 ## Ý tưởng: bản web như Tin Học Cùng Mochi (02/12, CHƯA làm — chờ người dùng bảo)
 
 App đã là PWA nên đưa lên Cloudflare Pages được (vd. `nihongo-sensei.pages.dev`). Đã nói với người dùng:
