@@ -13,7 +13,7 @@ const CLIENT_DIST = process.env.CLIENT_DIST ?? path.resolve(here, '..', '..', 'c
 
 async function main() {
   if (JWT_SECRET === 'dev-secret-change-me' && process.env.NODE_ENV === 'production') {
-    console.warn('WARNING: set JWT_SECRET in production');
+    throw new Error('JWT_SECRET must be set in production (default secret would let anyone forge tokens)');
   }
   const app = await buildApp({ db: openDb(DB_PATH), jwtSecret: JWT_SECRET, logger: true });
 
