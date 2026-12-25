@@ -32,7 +32,7 @@ it('shows the installed version from build.gradle so the phone build can be iden
   withLang('vi');
   render(<MemoryRouter><SettingsPage /></MemoryRouter>);
   const gradle = readFileSync(resolve(__dirname, '../../android/app/build.gradle'), 'utf8');
-  const name = /versionName "([^"]+)"/.exec(gradle)![1];
+  const name = /versionName "([^"]+)"/.exec(gradle)![1]!;
   const code = /versionCode (\d+)/.exec(gradle)![1];
   expect(screen.getByText(new RegExp(`Phiên bản ${name.replace(/\./g, '\\.')} \\(${code}\\)`))).toBeInTheDocument();
 });
