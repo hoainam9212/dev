@@ -70,6 +70,11 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
   `t-m1`…`t-m4 {at, s: {mã dạng: số câu đúng}}`. Bản ghi là dữ liệu của người dùng, đừng ghi đè.
 - Sửa giáo trình: nguồn nằm trong `nguon.json` của trang (đọc bản ghi `DOC-TRUOC.md` trước), sửa ở nguồn rồi ghép lại, đừng
   sửa tay `lessons.json`. Giữ nguyên số bài, mã từ và thứ tự câu chốt, vì tiến độ bám theo chúng.
+- **Giao diện: theo themochilover.pages.dev** (người dùng yêu cầu 25/12; bản gốc ở repo `hoainam9212/tasks`, nhánh
+  `claude/gifted-fermi-ys7t2x`, thư mục `site/`). Tên Merriweather căn giữa, menu giữa hai đường kẻ, khung viền đen 1px, ô bên
+  có tiêu đề cắt ngang viền, nút đen vuông, chân trang đen; chữ Be Vietnam Pro, chữ Nhật Zen Kaku Gothic New. Khác blog có chủ ý:
+  con dấu 済 đỏ, có giao diện tối, menu điện thoại hiện đủ năm mục. Ảnh đầu trang `img/ke-go.jpg` là ảnh của Mochi Apps, chỉ ở
+  màn Hôm nay; đã ngỏ đổi sang ảnh daifuku của blog, người dùng chưa trả lời. Sửa xong chạy `shots.cjs` để soát trượt ngang.
 - Số phút là ước lượng: sau tuần đầu hỏi lại để chỉnh lượng bài. Giữ được nhịp hai tuần đầu thì mới bàn việc đưa
   "Bài hôm nay" vào app.
 
