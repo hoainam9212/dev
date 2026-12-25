@@ -68,8 +68,8 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
 - Hỏi về tiến độ thì đọc db của trang trước khi trả lời: collection `data/users/<id>` (id lấy bằng db_whoami), gồm
   `settings {start, exam}`, `d<bài> {steps, drill, bk, quiz, why, wk, ext, done}`, `s<bài> {c: {mã từ: [bậc, ngày ôn, số lần quên]}}`,
   `t-m1`…`t-m4 {at, s: {mã dạng: số câu đúng}}`. Bản ghi là dữ liệu của người dùng, đừng ghi đè.
-- Sửa giáo trình: nguồn nằm trong `nguon.json` của trang (đọc bản ghi `DOC-TRUOC.md` trước), sửa ở nguồn rồi ghép lại, đừng
-  sửa tay `lessons.json`. Giữ nguyên số bài, mã từ và thứ tự câu chốt, vì tiến độ bám theo chúng.
+- Sửa giáo trình: bản gốc nằm ở `giao-trinh-bjt/` (đọc `DOC-TRUOC.md` trước), sửa ở `src/` rồi ghép lại, đừng sửa tay
+  `lessons.json`. Push không tự cập nhật artifact, phải đưa `page/` lên trang; trước đó so trang đang chạy với git. Giữ nguyên số bài, mã từ và thứ tự câu chốt, vì tiến độ bám theo chúng.
 - **Giao diện: theo themochilover.pages.dev** (người dùng yêu cầu 25/12; bản gốc ở repo `hoainam9212/tasks`, nhánh
   `claude/gifted-fermi-ys7t2x`, thư mục `site/`). Tên Merriweather căn giữa, menu giữa hai đường kẻ, khung viền đen 1px, ô bên
   có tiêu đề cắt ngang viền, nút đen vuông, chân trang đen; chữ Be Vietnam Pro, chữ Nhật Zen Kaku Gothic New. Khác blog có chủ ý:
