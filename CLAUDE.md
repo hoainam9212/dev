@@ -53,8 +53,8 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
 
 ## Giáo trình BJT J1 (tạo 25/12, người dùng học theo trang này)
 
-- Trang: https://claude.ai/artifact/Qg4v5kHeGuG5bCbHYgo128 — artifact riêng tư, 84 bài trong 12 tuần. Lịch mặc định
-  28/12/2026 → 21/3/2027, thi dự kiến 27/3/2027 (đổi ở cuối mục Cách học; người dùng chưa chốt có dời sang 4/1 không).
+- Trang: https://claude.ai/artifact/Qg4v5kHeGuG5bCbHYgo128 — artifact riêng tư, 84 bài trong 12 tuần. Lịch người dùng
+  đã chốt: 28/12/2026 → 21/3/2027, thi dự kiến 27/3/2027 (đổi được ở cuối mục Cách học).
   Thay cho lộ trình 16 tuần trong app (`data/authored/bjt/plan.ts`); app vẫn là chỗ luyện đề.
 - **Người dùng đã chốt:** phần bắt buộc (~40 phút/ngày, thứ Bảy 40–70) tách hẳn phần mở rộng (tuỳ sức, không tính vào
   chuỗi, thẻ ôn riêng); bài hôm sau khoá, chỉ xem trước. Đừng dồn thêm việc vào phần bắt buộc.
