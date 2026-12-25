@@ -58,6 +58,9 @@ build APK — để phiên trên máy gốc làm. Mỗi lần phát hành tăng 
   Thay cho lộ trình 16 tuần trong app (`data/authored/bjt/plan.ts`); app vẫn là chỗ luyện đề.
 - **Người dùng đã chốt:** phần bắt buộc (~40 phút/ngày, thứ Bảy 40–70) tách hẳn phần mở rộng (tuỳ sức, không tính vào
   chuỗi, thẻ ôn riêng); bài hôm sau khoá, chỉ xem trước. Đừng dồn thêm việc vào phần bắt buộc.
+- **Cách người dùng học:** tranh thủ giờ rảnh trong ngày, **không muốn đặt nhắc** (đừng gợi ý lại). Vì vậy bước nào cũng phải
+  ngắn, làm riêng được, và bỏ dở giữa chừng vẫn giữ phần đã làm (`t4.cjs` trong nguồn kiểm điều này). Mỗi ngày bắt đầu ở
+  trang giáo trình; app chỉ dùng cho luyện đề, thi thử và sách. Chỉ bốn buổi thi thử cần gần 2 tiếng liền.
 - Mốc: đề 1 ngày 2/1 (chọn mức học), đề 2 ngày 6/2 (48/80), đề 3 ngày 27/2 (53/80, quyết giữ hay dời ngày thi vì thi xong
   phải chờ 3 tháng mới được thi lại), sách Quyển 4 ngày 13/3 (58/80). J1 = 530–599 điểm.
 - Sách của người dùng, 355 câu, mỗi câu đã có đúng một chỗ trong lịch: T1 100 (65 câu có băng thật, bắt buộc thứ Bảy),
